@@ -1,0 +1,26 @@
+{
+  "name": "nakuru-walk-connector",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+    "plugin.name": "pgoutput",
+    "database.hostname": "pg-2b6868cb-peters.b.aivencloud.com",
+    "database.port": "15693",
+    "database.user": "avnadmin",
+    "database.password": "${env:DEBEZIUM_PASSWORD}",
+    "database.dbname": "nakuru_walk",
+    "database.sslmode": "require",
+    "topic.prefix": "webapp",
+    "table.include.list": "public.walks,public.rsvps,public.club_members",
+    "slot.name": "nakuru_walk_slot",
+    "decimal.handling.mode": "double",
+    "column.exclude.list": "public.walks.checkin_code",
+    "publication.name": "dbz_publication",
+    "publication.autocreate.mode": "disabled",
+    "snapshot.mode": "no_data",
+    "transforms": "unwrap",
+    "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
+    "transforms.unwrap.add.fields": "op",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable": "false"
+  }
+}
